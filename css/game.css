@@ -1,0 +1,166 @@
+/* Game Board Styles */
+.game-container {
+    width: 100%;
+    max-width: 800px;
+}
+
+.scoreboard {
+    display: flex;
+    justify-content: center;
+    gap: 3rem;
+    margin-bottom: 3rem;
+    background-color: var(--card-bg);
+    padding: 1.5rem 3rem;
+    border-radius: var(--border-radius);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    width: 100%;
+}
+
+.score {
+    text-align: center;
+}
+
+.score h2 {
+    font-size: 1.2rem;
+    color: var(--text-muted);
+    margin-bottom: 0.5rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.score p {
+    font-size: 3rem;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.game-board {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.choices {
+    display: flex;
+    gap: 2rem;
+    margin-bottom: 3rem;
+}
+
+.choice-btn {
+    background: var(--card-bg);
+    border: 3px solid transparent;
+    border-radius: 50%;
+    width: 120px;
+    height: 120px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    transition: var(--transition);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.choice-btn img {
+    width: 60px;
+    height: 60px;
+    object-fit: contain;
+    transition: var(--transition);
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
+}
+
+.choice-btn:hover {
+    transform: scale(1.1) translateY(-10px);
+    border-color: var(--primary-color);
+    box-shadow: 0 10px 25px rgba(59, 130, 246, 0.3);
+}
+
+.choice-btn:hover img {
+    transform: scale(1.1);
+}
+
+/* Selected states */
+.choice-btn.selected {
+    border-color: var(--primary-color);
+    background-color: rgba(59, 130, 246, 0.1);
+}
+
+.match-info {
+    text-align: center;
+    width: 100%;
+    background-color: var(--card-bg);
+    padding: 2rem;
+    border-radius: var(--border-radius);
+}
+
+.display-choices {
+    display: flex;
+    justify-content: center;
+    gap: 4rem;
+    margin-bottom: 1.5rem;
+}
+
+.player-display p,
+.computer-display p {
+    color: var(--text-muted);
+    margin-bottom: 1rem;
+    font-weight: 600;
+}
+
+.icon-placeholder {
+    width: 80px;
+    height: 80px;
+    background-color: rgba(255, 255, 255, 0.05);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 2rem;
+    margin: 0 auto;
+    border: 2px dashed rgba(255, 255, 255, 0.1);
+}
+
+.icon-placeholder img {
+    width: 40px;
+    height: 40px;
+}
+
+#result-text {
+    font-size: 1.8rem;
+    font-weight: 600;
+    min-height: 40px;
+    color: var(--primary-color);
+}
+
+.win-text {
+    color: var(--success-color) !important;
+}
+
+.lose-text {
+    color: var(--danger-color) !important;
+}
+
+.tie-text {
+    color: var(--text-color) !important;
+}
+
+/* Animations */
+@keyframes shake {
+
+    0%,
+    100% {
+        transform: rotate(0deg);
+    }
+
+    25% {
+        transform: rotate(-10deg);
+    }
+
+    75% {
+        transform: rotate(10deg);
+    }
+}
+
+.shaking {
+    animation: shake 0.5s ease infinite;
+}

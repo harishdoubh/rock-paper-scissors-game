@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rock Paper Scissors</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/game.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">RPS Game</div>
+        <ul class="nav-links">
+            <li><a href="index.html" class="active">Home</a></li>
+            <li><a href="result.html">Result</a></li>
+            <li><a href="about.html">About</a></li>
+        </ul>
+    </nav>
+
+    <main class="game-container">
+        <section class="scoreboard">
+            <div class="score">
+                <h2>Player</h2>
+                <p id="player-score">0</p>
+            </div>
+            <div class="score">
+                <h2>Computer</h2>
+                <p id="computer-score">0</p>
+            </div>
+        </section>
+
+        <section class="game-board">
+            <div class="choices">
+                <button class="choice-btn" id="rock" title="Rock">
+                    <img src="images/rock.png" alt="Rock">
+                </button>
+                <button class="choice-btn" id="paper" title="Paper">
+                    <img src="images/paper.png" alt="Paper">
+                </button>
+                <button class="choice-btn" id="scissors" title="Scissors">
+                    <img src="images/scissors.png" alt="Scissors">
+                </button>
+            </div>
+
+            <div class="match-info">
+                <div class="display-choices">
+                    <div class="player-display">
+                        <p>You</p>
+                        <div id="player-choice-icon" class="icon-placeholder">?</div>
+                    </div>
+                    <div class="computer-display">
+                        <p>Computer</p>
+                        <div id="computer-choice-icon" class="icon-placeholder">?</div>
+                    </div>
+                </div>
+                <h3 id="result-text">Make your move!</h3>
+            </div>
+        </section>
+
+        <div class="controls">
+            <button id="reset-btn" class="btn">Reset Game</button>
+        </div>
+    </main>
+
+    <script src="js/ui.js"></script>
+    <script src="js/game.js"></script>
+    <script src="js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Match Result - Rock Paper Scissors</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/game.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="logo">RPS Game</div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="result.html" class="active">Result</a></li>
+            <li><a href="about.html">About</a></li>
+        </ul>
+    </nav>
+
+    <main class="result-container">
+        <h1>Match Summary</h1>
+        <div class="final-score">
+            <div class="score-card">
+                <h2>Player</h2>
+                <p id="final-player-score">0</p>
+            </div>
+            <div class="score-card">
+                <h2>Computer</h2>
+                <p id="final-computer-score">0</p>
+            </div>
+        </div>
+        <h2 id="winner-message">Play some games to see the winner!</h2>
+
+        <div class="controls">
+            <a href="index.html" class="btn">Play Again</a>
+            <button id="reset-stats-btn" class="btn btn-outline">Clear History</button>
+        </div>
+    </main>
+
+    <script src="js/script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const pScore = localStorage.getItem('playerScore') || 0;
+            const cScore = localStorage.getItem('computerScore') || 0;
+
+            document.getElementById('final-player-score').textContent = pScore;
+            document.getElementById('final-computer-score').textContent = cScore;
+
+            const winnerMessage = document.getElementById('winner-message');
+            if (pScore == 0 && cScore == 0) {
+                winnerMessage.textContent = "No games played yet!";
+            } else if (parseInt(pScore) > parseInt(cScore)) {
+                winnerMessage.textContent = "🏆 You are the overall winner! 🏆";
+                winnerMessage.style.color = "var(--success-color)";
+            } else if (parseInt(cScore) > parseInt(pScore)) {
+                winnerMessage.textContent = "💻 Computer is the overall winner! 💻";
+                winnerMessage.style.color = "var(--danger-color)";
+            } else {
+                winnerMessage.textContent = "🤝 It's an overall tie! 🤝";
+                winnerMessage.style.color = "var(--text-color)";
+            }
+
+            document.getElementById('reset-stats-btn').addEventListener('click', () => {
+                localStorage.setItem('playerScore', 0);
+                localStorage.setItem('computerScore', 0);
+                document.getElementById('final-player-score').textContent = 0;
+                document.getElementById('final-computer-score').textContent = 0;
+                winnerMessage.textContent = "No games played yet!";
+                winnerMessage.style.color = "var(--text-color)";
+            });
+        });
+    </script>
+</body>
+
+</html>
